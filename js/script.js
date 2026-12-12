@@ -212,8 +212,9 @@ function createPoster() {
   // 官方角色图片
   const posterCharacter = document.getElementById("posterCharacter");
 
-  posterCharacter.src = fortune.image;
-  posterCharacter.alt = fortune.character;
+  posterCharacter.crossOrigin = "anonymous";
+posterCharacter.src = fortune.image;
+posterCharacter.alt = fortune.character;
 
   // 角色名称
   document.getElementById("posterCharacterName").textContent =
@@ -314,13 +315,14 @@ async function savePoster() {
 
     // 生成高清海报
     const canvas = await html2canvas(poster, {
-      scale: 2,
-      backgroundColor: null,
-      useCORS: true,
-      logging: false
-    });
+  scale: 3,
+  backgroundColor: null,
+  useCORS: true,
+  allowTaint: false,
+  logging: false
+});
 
-    const imageUrl = canvas.toDataURL("image/png");
+const imageUrl = canvas.toDataURL("image/png");
 
     // 下载图片
     const link = document.createElement("a");
