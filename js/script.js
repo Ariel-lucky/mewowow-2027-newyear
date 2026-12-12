@@ -319,7 +319,28 @@ async function savePoster() {
   backgroundColor: null,
   useCORS: true,
   allowTaint: false,
-  logging: false
+  logging: false,
+
+  onclone: function(clonedDoc) {
+    const clonedCharacter =
+      clonedDoc.getElementById("posterCharacter");
+
+    if (clonedCharacter) {
+      clonedCharacter.style.width = "auto";
+      clonedCharacter.style.height = "auto";
+      clonedCharacter.style.maxWidth = "96%";
+      clonedCharacter.style.maxHeight = "255px";
+      clonedCharacter.style.objectFit = "contain";
+      clonedCharacter.style.filter = "none";
+    }
+
+    const glow =
+      clonedDoc.querySelector(".poster-character-glow");
+
+    if (glow) {
+      glow.style.display = "none";
+    }
+  }
 });
 
 const imageUrl = canvas.toDataURL("image/png");
