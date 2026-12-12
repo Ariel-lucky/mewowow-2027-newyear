@@ -1,0 +1,1016 @@
+
+/* =========================================
+   MEWOWOW · 2027 新年好运搭子
+   韩系潮流贴纸感 · 柔和收藏卡视觉
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #FFF9F3;
+  --ink: #342F4B;
+  --muted: #8E879B;
+  --brand: #9C78C8;
+  --brand-light: #F0E7FA;
+  --pink: #F7DCEB;
+  --green: #E0EED5;
+  --blue: #DCECF8;
+  --yellow: #F9E9AE;
+  --orange: #FBE2CF;
+  --white: #FFFFFF;
+  --navy: #293B5B;
+  --shadow: 0 12px 30px rgba(65, 48, 86, .10);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #EDE8E2;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   通用按钮
+========================================= */
+
+.main-button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 22px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid #fff;
+  border-radius: 28px;
+  background: #B9A0DD;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #75618F, 0 10px 20px rgba(70,55,90,.08);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.main-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #75618F;
+}
+
+.button-icon {
+  font-size: 19px;
+}
+
+.text-button {
+  margin-top: 12px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: #95869F;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
+   首页 HOME
+   保留现有满意的最终布局
+========================================= */
+
+.home {
+  min-height: 100vh;
+  padding: 24px 20px 36px;
+  text-align: center;
+  position: relative;
+  background: #FFF9F5;
+}
+
+.hero {
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0 22px;
+  border-radius: 30px;
+  border: 2px solid #FFFFFF;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 20% 20%, #F5E3F4, transparent 45%),
+    linear-gradient(145deg, #F4E9FA, #E8F3FC);
+  box-shadow:
+    0 8px 0 rgba(145, 113, 190, 0.08),
+    0 12px 30px rgba(145, 113, 190, 0.08);
+}
+
+/* 首页 Logo 和标题 */
+
+.hero-title {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.hero-logo {
+  display: block;
+  width: 175px;
+  height: 65px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.hero-main-title {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  margin: 12px 0 0;
+  color: var(--navy);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.hero-main-title span {
+  color: #A17ACB;
+  font-size: 42px;
+  letter-spacing: -2px;
+}
+
+/* 首页七角色主视觉 */
+
+.hero-character {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 210px;
+  bottom: 35px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+}
+
+.hero-character img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* 首页装饰保持隐藏 */
+
+.hero-decor,
+.hero-sticker,
+.hero::before,
+.hero::after {
+  display: none !important;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #A184C4;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2.5px;
+}
+
+.home-heading {
+  margin: 14px 0;
+  color: #443953;
+  font-size: 27px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.intro {
+  margin: 0;
+  color: #8C8196;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.home .main-button {
+  background: linear-gradient(100deg, #C9E2B7, #D8C5ED);
+  color: var(--ink);
+  box-shadow: 0 5px 0 #5A4A70, 0 10px 20px rgba(70,55,90,.08);
+}
+
+.footnote {
+  display: none !important;
+}
+
+
+/* =========================================
+   结果页 RESULT PAGE
+   MEWOWOW · 好运搭子收藏卡
+========================================= */
+
+.result-page {
+  min-height: 100vh;
+  padding: 25px 20px 38px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 95% 8%, #F8DDEB 0, transparent 28%),
+    radial-gradient(circle at 0% 60%, #DCECF8 0, transparent 30%),
+    #FFF9F3;
+}
+
+.result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.result-header img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.result-header h2 {
+  margin: 0;
+  color: #8069B4;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* 收藏卡外框 */
+
+.fortune-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 17px 17px 18px;
+  border: 2px solid #FFFFFF;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(255,255,255,.95), transparent 30%),
+    linear-gradient(155deg, #F9E7F1 0%, #F1EAF9 52%, #E6F1F8 100%);
+  box-shadow:
+    0 0 0 1px rgba(172,145,200,.12),
+    0 12px 28px rgba(91,67,119,.12);
+  text-align: center;
+}
+
+/* 卡片内框 */
+
+.fortune-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  border: 1px dashed rgba(147,119,183,.28);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+.fortune-card::after {
+  content: "✦";
+  position: absolute;
+  top: 19%;
+  right: 7%;
+  z-index: 2;
+  color: #E9B85E;
+  font-size: 25px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+/* 顶部限定标签 */
+
+.card-top {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  margin: 0 auto;
+  padding: 7px 17px;
+  border: 1px solid rgba(156,120,200,.18);
+  border-radius: 30px;
+  background: rgba(255,255,255,.82);
+  color: #9B80B9;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+/* 角色视觉区域 */
+
+.card-illustration {
+  position: relative;
+  z-index: 1;
+  height: 285px;
+  margin: 5px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.95), rgba(255,255,255,.22) 67%, transparent 78%);
+}
+
+.card-illustration::before {
+  content: "✧";
+  position: absolute;
+  top: 13%;
+  left: 9%;
+  color: #E7A9C5;
+  font-size: 27px;
+  transform: rotate(-12deg);
+}
+
+.card-illustration::after {
+  content: "♡";
+  position: absolute;
+  bottom: 13%;
+  right: 8%;
+  color: rgba(222,143,181,.65);
+  font-size: 27px;
+  transform: rotate(12deg);
+}
+
+.card-illustration img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 12px rgba(70,50,90,.12));
+}
+
+/* 角色名字与性格标签 */
+
+.fortune-character-info {
+  position: relative;
+  z-index: 3;
+  margin: 0 0 17px;
+  text-align: center;
+}
+
+.fortune-character-info #fortuneCharacterName {
+  color: #8E70BA;
+  font-size: 27px;
+  line-height: 1.3;
+  font-weight: 950;
+  letter-spacing: 2px;
+}
+
+.fortune-character-info #fortunePersonality {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.58);
+  color: #9584A4;
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+
+/* 好运祝福区 */
+
+.fortune-content {
+  position: relative;
+  z-index: 3;
+  padding: 15px 5px 5px;
+  border-top: 1px dashed rgba(156,120,200,.28);
+}
+
+.fortune-label {
+  display: inline-block;
+  margin: 3px 0 9px;
+  padding: 7px 18px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #A27FC5;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(80,60,100,.06);
+}
+
+.fortune-card h3 {
+  margin: 6px 0 11px;
+  color: #5B496E;
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 950;
+  letter-spacing: .5px;
+}
+
+.fortune-text {
+  max-width: 285px;
+  margin: 0 auto;
+  color: #786F83;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* 卡片底部 */
+
+.card-bottom {
+  position: relative;
+  z-index: 3;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(156,120,200,.23);
+  color: #A394B0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.result-note {
+  margin: 18px 0 3px;
+  color: #91859C;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.result-page .main-button {
+  margin-top: 16px;
+}
+
+.result-page .text-button {
+  margin-top: 12px;
+}
+
+/* =========================================
+   海报页 POSTER PAGE
+   MEWOWOW · 2027 新年限定
+========================================= */
+
+.poster-page {
+  min-height: 100vh;
+  padding: 23px 16px 35px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 95% 5%, #F6DDEB 0, transparent 28%),
+    radial-gradient(circle at 5% 65%, #E1EDF8 0, transparent 28%),
+    #FFF9F3;
+}
+
+.poster-intro {
+  margin-bottom: 19px;
+}
+
+.poster-eyebrow {
+  margin: 0 0 8px;
+  color: #A184C4;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.poster-intro h2 {
+  margin: 0 0 7px;
+  color: #8069B4;
+  font-size: 23px;
+  font-weight: 950;
+}
+
+.poster-intro p:last-child {
+  margin: 0;
+  color: #A093A9;
+  font-size: 12px;
+}
+
+/* 海报主体 */
+
+.poster-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  padding: 20px 20px 17px;
+  border: 2px solid #FFFFFF;
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255,255,255,.95), transparent 30%),
+    linear-gradient(145deg, #F8E6F0 0%, #F0EAF9 52%, #E5F0F8 100%);
+  box-shadow:
+    0 0 0 1px rgba(172,145,200,.12),
+    0 15px 35px rgba(90,65,115,.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #5B496E;
+}
+
+.poster-art::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  border: 1px dashed rgba(156,120,200,.32);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.poster-top,
+.poster-main,
+.poster-character-info,
+.poster-bottom {
+  position: relative;
+  z-index: 3;
+}
+
+/* 品牌与年份 */
+
+.poster-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.poster-brand img {
+  display: block;
+  width: 112px;
+  height: 38px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.poster-brand-sub {
+  display: none;
+}
+
+.poster-stamp {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(156,120,200,.28);
+  color: #9879BB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(7deg);
+}
+
+.poster-stamp span {
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.poster-stamp small {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+/* 海报祝福文案 */
+
+.poster-main {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.poster-label {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 20px;
+  background: rgba(255,255,255,.85);
+  color: #A27FC5;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.poster-title {
+  margin: 10px 0 7px;
+  color: #5B496E;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 950;
+}
+
+.poster-message {
+  max-width: 265px;
+  margin: 0 auto;
+  color: #786F83;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* 海报角色主视觉 */
+
+.poster-character-area {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poster-character-glow {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  max-height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.96), rgba(255,255,255,.32) 63%, transparent 75%);
+}
+
+.poster-character {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 96%;
+  height: 100%;
+  max-height: 255px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 10px 10px rgba(65,48,86,.13));
+}
+
+/* 角色身份 */
+
+.poster-character-info {
+  margin: 0 0 10px;
+}
+
+.poster-character-name {
+  color: #8E70BA;
+  font-size: 20px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.poster-personality {
+  margin-top: 5px;
+  color: #9584A4;
+  font-size: 10px;
+  letter-spacing: .6px;
+}
+
+/* 海报底部 */
+
+.poster-bottom {
+  padding-top: 12px;
+  border-top: 1px dashed rgba(156,120,200,.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.poster-bottom-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.poster-bottom-message span {
+  color: #95869F;
+  font-size: 9px;
+}
+
+.poster-bottom-message strong {
+  color: #9879BB;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+.poster-collection {
+  color: #A99BB3;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+/* 海报装饰 */
+
+.poster-decoration {
+  position: absolute;
+  z-index: 2;
+  color: rgba(156,120,200,.55);
+  pointer-events: none;
+}
+
+.poster-decoration-one {
+  top: 31%;
+  right: 6%;
+  font-size: 25px;
+  transform: rotate(10deg);
+}
+
+.poster-decoration-two {
+  top: 48%;
+  left: 6%;
+  color: rgba(222,143,181,.7);
+  font-size: 29px;
+  transform: rotate(-12deg);
+}
+
+.poster-decoration-three {
+  bottom: 27%;
+  right: 9%;
+  color: rgba(230,184,94,.8);
+  font-size: 19px;
+}
+
+/* 海报操作按钮 */
+
+.poster-actions {
+  width: 100%;
+  max-width: 360px;
+  margin: 20px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poster-actions .main-button {
+  margin: 0;
+}
+
+.poster-back-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: #95869F;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* 小屏幕适配 */
+
+@media (max-width: 390px) {
+  .card-illustration {
+    height: 260px;
+  }
+
+  .fortune-card h3 {
+    font-size: 24px;
+  }
+
+  .poster-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .result-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .fortune-card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .card-illustration {
+    height: 235px;
+  }
+
+  .fortune-character-info #fortuneCharacterName {
+    font-size: 24px;
+  }
+
+  .fortune-card h3 {
+    font-size: 22px;
+  }
+
+  .fortune-text {
+    font-size: 12px;
+  }
+
+  .poster-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .poster-art {
+    padding: 17px 16px 14px;
+  }
+
+  .poster-title {
+    font-size: 20px;
+  }
+
+  .poster-message {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   加载动画
+========================================= */
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(255,249,243,.96);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-symbol {
+  color: var(--brand);
+  font-size: 48px;
+  animation: pulse .7s infinite alternate;
+}
+
+.loading p {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(.8);
+    opacity: .45;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   小屏幕适配
+========================================= */
+
+@media (max-width: 390px) {
+  .hero {
+    height: 530px;
+  }
+
+  .hero-character {
+    top: 210px;
+    bottom: 35px;
+  }
+
+  .hero-logo {
+    width: 155px;
+  }
+
+  .hero-main-title {
+    font-size: 24px;
+    gap: 7px;
+  }
+
+  .hero-main-title span {
+    font-size: 38px;
+  }
+
+  .home-heading {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home,
+  .result-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    height: 510px;
+  }
+
+  .hero-character {
+    top: 205px;
+    bottom: 35px;
+  }
+
+  .hero-logo {
+    width: 145px;
+    height: 55px;
+  }
+
+  .hero-main-title {
+    font-size: 22px;
+    gap: 6px;
+  }
+
+  .hero-main-title span {
+    font-size: 35px;
+  }
+
+  .home-heading {
+    font-size: 24px;
+  }
+
+  .fortune-card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .card-illustration {
+    height: 230px;
+  }
+
+  .fortune-character-info #fortuneCharacterName {
+    font-size: 24px;
+  }
+
+  .fortune-card h3 {
+    font-size: 24px;
+  }
+
+  .fortune-text {
+    font-size: 12px;
+  }
+
+  .poster-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .poster-art {
+    padding: 17px 16px 14px;
+  }
+
+  .poster-title {
+    font-size: 21px;
+  }
+
+  .poster-message {
+    font-size: 10px;
+  }
+
+  .poster-character {
+    width: 88%;
+  }
+}
+
+/* ===== 首页文字配色调整 ===== */
+
+.home {
+  color: #81758E;
+}
+
+.home .eyebrow {
+  color: #E6A16F;
+}
+
+.home .home-heading {
+  color: #8069B4;
+}
+
+.home .intro {
+  color: #8D8293;
+}
+
+.home .hero-main-title {
+  color: #8069B4;
+}
+
+.home .hero-main-title span {
+  color: #E88DA8;
+}
