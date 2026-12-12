@@ -53,6 +53,7 @@ button {
   display: none !important;
 }
 
+
 /* =========================================
    通用按钮
 ========================================= */
@@ -97,9 +98,10 @@ button {
   cursor: pointer;
 }
 
+
 /* =========================================
    首页 HOME
-   保留现有满意的最终布局
+   保留现有最终布局
 ========================================= */
 
 .home {
@@ -108,6 +110,7 @@ button {
   text-align: center;
   position: relative;
   background: #FFF9F5;
+  color: #81758E;
 }
 
 .hero {
@@ -121,9 +124,7 @@ button {
   background:
     radial-gradient(circle at 20% 20%, #F5E3F4, transparent 45%),
     linear-gradient(145deg, #F4E9FA, #E8F3FC);
-  box-shadow:
-    0 8px 0 rgba(145, 113, 190, 0.08),
-    0 12px 30px rgba(145, 113, 190, 0.08);
+  box-shadow: none;
 }
 
 /* 首页 Logo 和标题 */
@@ -156,13 +157,13 @@ button {
   gap: 10px;
   white-space: nowrap;
   margin: 12px 0 0;
-  color: var(--navy);
+  color: #8069B4;
   font-size: 27px;
   font-weight: 900;
 }
 
 .hero-main-title span {
-  color: #A17ACB;
+  color: #E88DA8;
   font-size: 42px;
   letter-spacing: -2px;
 }
@@ -189,6 +190,8 @@ button {
   max-height: none;
   object-fit: contain;
   object-position: center bottom;
+  filter: none;
+  box-shadow: none;
 }
 
 /* 首页装饰保持隐藏 */
@@ -202,7 +205,7 @@ button {
 
 .eyebrow {
   margin: 0 0 10px;
-  color: #A184C4;
+  color: #E6A16F;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 2.5px;
@@ -210,7 +213,7 @@ button {
 
 .home-heading {
   margin: 14px 0;
-  color: #443953;
+  color: #8069B4;
   font-size: 27px;
   line-height: 1.35;
   font-weight: 800;
@@ -218,7 +221,7 @@ button {
 
 .intro {
   margin: 0;
-  color: #8C8196;
+  color: #8D8293;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -473,6 +476,7 @@ button {
 .result-page .text-button {
   margin-top: 12px;
 }
+
 
 /* =========================================
    海报页 POSTER PAGE
@@ -781,7 +785,10 @@ button {
   cursor: pointer;
 }
 
-/* 小屏幕适配 */
+
+/* =========================================
+   小屏幕适配
+========================================= */
 
 @media (max-width: 390px) {
   .card-illustration {
@@ -842,6 +849,7 @@ button {
   }
 }
 
+
 /* =========================================
    加载动画
 ========================================= */
@@ -880,8 +888,9 @@ button {
   }
 }
 
+
 /* =========================================
-   小屏幕适配
+   首页小屏幕适配
 ========================================= */
 
 @media (max-width: 390px) {
@@ -987,30 +996,4 @@ button {
   .poster-character {
     width: 88%;
   }
-}
-
-/* ===== 首页文字配色调整 ===== */
-
-.home {
-  color: #81758E;
-}
-
-.home .eyebrow {
-  color: #E6A16F;
-}
-
-.home .home-heading {
-  color: #8069B4;
-}
-
-.home .intro {
-  color: #8D8293;
-}
-
-.home .hero-main-title {
-  color: #8069B4;
-}
-
-.home .hero-main-title span {
-  color: #E88DA8;
 }
