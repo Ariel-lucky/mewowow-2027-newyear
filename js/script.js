@@ -4,6 +4,7 @@
    赛博许愿神兽 · 七角色专属好运
 ========================================= */
 
+
 /* ===== 1. 七角色好运资料 ===== */
 
 const fortunes = [
@@ -202,6 +203,7 @@ function createPoster() {
   const posterCharacter =
     document.getElementById("posterCharacter");
 
+  // 必须在设置图片地址之前设置跨域属性
   posterCharacter.crossOrigin = "anonymous";
   posterCharacter.src = fortune.image;
   posterCharacter.alt = fortune.character;
@@ -279,11 +281,16 @@ async function savePoster() {
 
   try {
 
-    if (!characterImage.complete || characterImage.naturalWidth === 0) {
+    // 等待角色图片加载完成
+    if (!characterImage.complete) {
       await new Promise((resolve, reject) => {
         characterImage.onload = resolve;
         characterImage.onerror = reject;
       });
+    }
+
+    if (characterImage.naturalWidth === 0) {
+      throw new Error("角色图片加载失败");
     }
 
     if (characterImage.decode) {
@@ -292,16 +299,21 @@ async function savePoster() {
 
     await document.fonts.ready;
 
-    // 记录海报和角色区域的实际位置
+    // 记录原始页面中的海报和角色区域位置
     const posterRect = poster.getBoundingClientRect();
     const areaRect = imageArea.getBoundingClientRect();
 
-    // 读取 PNG 原始宽高比例
+    if (!posterRect.width || !posterRect.height ||
+        !areaRect.width || !areaRect.height) {
+      throw new Error("海报区域尺寸异常");
+    }
+
+    // 读取原始 PNG 宽高比例
     const naturalWidth = characterImage.naturalWidth;
     const naturalHeight = characterImage.naturalHeight;
     const ratio = naturalWidth / naturalHeight;
 
-    // 生成海报底图，暂时不绘制角色
+    // 生成不含角色的海报底图
     const canvas = await html2canvas(poster, {
       scale: 3,
       backgroundColor: null,
@@ -323,14 +335,17 @@ async function savePoster() {
         const decorations =
           clonedDoc.querySelectorAll(".poster-decoration");
 
-        // 清除海报和内部元素的阴影、滤镜
-        clonedPoster.style.boxShadow = "none";
+        // 清除海报外框阴影
+        if (clonedPoster) {
+          clonedPoster.style.boxShadow = "none";
 
-        clonedPoster.querySelectorAll("*").forEach(function(item) {
-          item.style.boxShadow = "none";
-          item.style.filter = "none";
-          item.style.textShadow = "none";
-        });
+          // 清除海报内部元素的阴影、滤镜和文字阴影
+          clonedPoster.querySelectorAll("*").forEach(function(item) {
+            item.style.boxShadow = "none";
+            item.style.filter = "none";
+            item.style.textShadow = "none";
+          });
+        }
 
         // 隐藏角色光晕
         if (glow) {
@@ -342,19 +357,24 @@ async function savePoster() {
           item.style.display = "none";
         });
 
-        // 隐藏角色，稍后用原始 PNG 绘制
+        // 隐藏角色图片，但保留原有布局空间
         if (clonedImage) {
-          clonedImage.style.display = "none";
+          clonedImage.style.visibility = "hidden";
         }
       }
     });
 
-    // 使用原生 Canvas 绘制角色
     const ctx = canvas.getContext("2d");
 
+    if (!ctx) {
+      throw new Error("无法创建海报画布");
+    }
+
+    // 使用画布实际宽度计算统一缩放比例
     const scaleX = canvas.width / posterRect.width;
     const scaleY = canvas.height / posterRect.height;
 
+    // 计算角色在区域内的最大显示尺寸
     const maxWidth = areaRect.width * 0.96;
     const maxHeight = Math.min(areaRect.height * 0.92, 255);
 
@@ -366,7 +386,7 @@ async function savePoster() {
       drawWidth = drawHeight * ratio;
     }
 
-    // 角色在区域内水平、垂直居中
+    // 在角色区域内水平、垂直居中
     const drawX =
       (areaRect.left - posterRect.left +
       (areaRect.width - drawWidth) / 2) * scaleX;
@@ -375,15 +395,16 @@ async function savePoster() {
       (areaRect.top - posterRect.top +
       (areaRect.height - drawHeight) / 2) * scaleY;
 
-    // 保持原始比例，不拉伸、不压缩
+    // 宽高使用同一个横向缩放比例，避免角色变形
     ctx.drawImage(
       characterImage,
       drawX,
       drawY,
       drawWidth * scaleX,
-      drawHeight * scaleY
+      drawHeight * scaleX
     );
 
+    // 导出 PNG
     const imageUrl = canvas.toDataURL("image/png");
 
     const link = document.createElement("a");
