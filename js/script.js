@@ -4,7 +4,6 @@
    赛博许愿神兽 · 七角色专属好运
 ========================================= */
 
-
 /* ===== 1. 七角色好运资料 ===== */
 
 const fortunes = [
@@ -203,7 +202,6 @@ function createPoster() {
   const posterCharacter =
     document.getElementById("posterCharacter");
 
-  // 必须在设置图片地址之前设置跨域属性
   posterCharacter.crossOrigin = "anonymous";
   posterCharacter.src = fortune.image;
   posterCharacter.alt = fortune.character;
@@ -268,7 +266,6 @@ async function savePoster() {
 
   const poster = document.getElementById("posterArt");
   const characterImage = document.getElementById("posterCharacter");
-  const imageArea = document.querySelector(".poster-character-area");
 
   if (typeof html2canvas === "undefined") {
     alert("海报图片功能暂时无法加载，请检查网络后重试。");
@@ -281,16 +278,14 @@ async function savePoster() {
 
   try {
 
-    // 等待角色图片加载完成
-    if (!characterImage.complete) {
+    // 确保角色图片已经完整加载
+    if (!characterImage.complete || characterImage.naturalWidth === 0) {
       await new Promise((resolve, reject) => {
         characterImage.onload = resolve;
-        characterImage.onerror = reject;
+        characterImage.onerror = () => reject(
+          new Error("角色图片加载失败，请检查 assets 文件夹中的图片。")
+        );
       });
-    }
-
-    if (characterImage.naturalWidth === 0) {
-      throw new Error("角色图片加载失败");
     }
 
     if (characterImage.decode) {
@@ -299,110 +294,51 @@ async function savePoster() {
 
     await document.fonts.ready;
 
-    // 记录原始页面中的海报和角色区域位置
-    const posterRect = poster.getBoundingClientRect();
-    const areaRect = imageArea.getBoundingClientRect();
+    // 等待页面完成布局和绘制
+    await new Promise(resolve => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(resolve);
+      });
+    });
 
-    if (!posterRect.width || !posterRect.height ||
-        !areaRect.width || !areaRect.height) {
-      throw new Error("海报区域尺寸异常");
-    }
-
-    // 读取原始 PNG 宽高比例
-    const naturalWidth = characterImage.naturalWidth;
-    const naturalHeight = characterImage.naturalHeight;
-    const ratio = naturalWidth / naturalHeight;
-
-    // 生成不含角色的海报底图
+    // 直接截取完整海报，不隐藏小猫，也不手动重画
     const canvas = await html2canvas(poster, {
       scale: 3,
       backgroundColor: null,
       useCORS: true,
       allowTaint: false,
       logging: false,
+      imageTimeout: 15000,
 
       onclone: function(clonedDoc) {
 
         const clonedPoster =
           clonedDoc.getElementById("posterArt");
 
+        if (!clonedPoster) return;
+
+        // 导出时去掉外部阴影，避免出现灰色大阴影
+        clonedPoster.style.boxShadow = "none";
+
+        // 清除海报内部元素的阴影和滤镜
+        clonedPoster.querySelectorAll("*").forEach(function(item) {
+          item.style.boxShadow = "none";
+          item.style.filter = "none";
+          item.style.textShadow = "none";
+        });
+
+        // 明确保留角色图片及其原有布局
         const clonedImage =
           clonedDoc.getElementById("posterCharacter");
 
-        const glow =
-          clonedDoc.querySelector(".poster-character-glow");
-
-        const decorations =
-          clonedDoc.querySelectorAll(".poster-decoration");
-
-        // 清除海报外框阴影
-        if (clonedPoster) {
-          clonedPoster.style.boxShadow = "none";
-
-          // 清除海报内部元素的阴影、滤镜和文字阴影
-          clonedPoster.querySelectorAll("*").forEach(function(item) {
-            item.style.boxShadow = "none";
-            item.style.filter = "none";
-            item.style.textShadow = "none";
-          });
-        }
-
-        // 隐藏角色光晕
-        if (glow) {
-          glow.style.display = "none";
-        }
-
-        // 隐藏海报装饰
-        decorations.forEach(function(item) {
-          item.style.display = "none";
-        });
-
-        // 隐藏角色图片，但保留原有布局空间
         if (clonedImage) {
-          clonedImage.style.visibility = "hidden";
+          clonedImage.style.display = "block";
+          clonedImage.style.visibility = "visible";
+          clonedImage.style.opacity = "1";
+          clonedImage.style.objectFit = "contain";
         }
       }
     });
-
-    const ctx = canvas.getContext("2d");
-
-    if (!ctx) {
-      throw new Error("无法创建海报画布");
-    }
-
-    // 使用画布实际宽度计算统一缩放比例
-    const scaleX = canvas.width / posterRect.width;
-    const scaleY = canvas.height / posterRect.height;
-
-    // 计算角色在区域内的最大显示尺寸
-    const maxWidth = areaRect.width * 0.96;
-    const maxHeight = Math.min(areaRect.height * 0.92, 255);
-
-    let drawWidth = maxWidth;
-    let drawHeight = drawWidth / ratio;
-
-    if (drawHeight > maxHeight) {
-      drawHeight = maxHeight;
-      drawWidth = drawHeight * ratio;
-    }
-
-    // 在角色区域内水平、垂直居中
-    const drawX =
-      (areaRect.left - posterRect.left +
-      (areaRect.width - drawWidth) / 2) * scaleX;
-
-    const drawY =
-      (areaRect.top - posterRect.top +
-      (areaRect.height - drawHeight) / 2) * scaleY;
-
-    // 宽高使用同一个横向缩放比例，避免角色变形
-    ctx.drawImage(
-      characterImage,
-      drawX,
-      drawY,
-      drawWidth * scaleX,
-      drawHeight * scaleX
-    );
 
     // 导出 PNG
     const imageUrl = canvas.toDataURL("image/png");
@@ -413,12 +349,14 @@ async function savePoster() {
       `MEWOWOW-2027新年好运搭子-${currentFortune.character}.png`;
 
     link.href = imageUrl;
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
   } catch (error) {
 
     console.error("海报生成失败：", error);
-    alert("海报生成失败，请稍后重试。");
+    alert("海报生成失败，请稍后重试。若仍失败，请把浏览器控制台的报错发给我。");
 
   } finally {
 
