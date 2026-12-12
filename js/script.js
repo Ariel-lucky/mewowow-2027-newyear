@@ -4,7 +4,6 @@
    赛博许愿神兽 · 七角色专属好运
 ========================================= */
 
-
 /* ===== 1. 七角色好运资料 ===== */
 
 const fortunes = [
@@ -82,7 +81,7 @@ const fortunes = [
   },
   {
     label: "万事顺遂",
-    character: "喵娲娲",
+    character: "喵太极",
     personality: "上古神兽 · 宇宙智慧",
     title: "神兽护航，万事有回响",
     shortText: "心有所想，万物皆可转化。",
@@ -132,36 +131,30 @@ function drawFortune() {
 
     currentFortune = fortune;
 
-    // 好运类别
     document.getElementById("fortuneLabel").textContent =
       fortune.label;
 
-    // 好运祝福标题和内容
     document.getElementById("fortuneTitle").textContent =
       fortune.title;
 
     document.getElementById("fortuneText").textContent =
       fortune.text;
 
-    // 官方角色图片
     const fortuneCharacter =
       document.getElementById("fortuneCharacter");
 
     fortuneCharacter.src = fortune.image;
     fortuneCharacter.alt = fortune.character;
 
-    // 角色名称和性格
     document.getElementById("fortuneCharacterName").textContent =
       fortune.character;
 
     document.getElementById("fortunePersonality").textContent =
       fortune.personality;
 
-    // 好运搭子卡片底部
     document.getElementById("cardBottom").textContent =
       `喵娲娲 · 2027 新年好运搭子 · ${fortune.character}`;
 
-    // 根据角色切换好运卡主题色
     const fortuneCard = document.querySelector(".fortune-card");
 
     fortuneCard.style.background =
@@ -197,50 +190,42 @@ function createPoster() {
 
   const fortune = currentFortune;
 
-  // 好运类别
   document.getElementById("posterLabel").textContent =
     fortune.label;
 
-  // 海报大字祝福
   document.getElementById("posterTitle").textContent =
     fortune.title;
 
-  // 海报精简祝福
   document.getElementById("posterMessage").textContent =
     fortune.shortText;
 
-  // 官方角色图片
-  const posterCharacter = document.getElementById("posterCharacter");
+  const posterCharacter =
+    document.getElementById("posterCharacter");
 
   posterCharacter.crossOrigin = "anonymous";
-posterCharacter.src = fortune.image;
-posterCharacter.alt = fortune.character;
+  posterCharacter.src = fortune.image;
+  posterCharacter.alt = fortune.character;
 
-  // 角色名称
   document.getElementById("posterCharacterName").textContent =
     fortune.character;
 
-  // 海报突出角色形象和祝福，隐藏性格小字
   document.getElementById("posterPersonality").textContent = "";
   document.getElementById("posterPersonality").style.display = "none";
 
-  // 隐藏海报底部编号小字
   document.getElementById("posterBottom").textContent = "";
   document.getElementById("posterBottom").style.display = "none";
 
-  // 角色主题色
   const posterArt = document.getElementById("posterArt");
 
   posterArt.style.background = `
-  linear-gradient(
-    145deg,
-    ${fortune.lightColor},
-    #FFFFFF 50%,
-    ${fortune.lightColor}
-  )
-`;
+    linear-gradient(
+      145deg,
+      ${fortune.lightColor},
+      #FFFFFF 50%,
+      ${fortune.lightColor}
+    )
+  `;
 
-  // 角色主题色同步到文字
   document.getElementById("posterCharacterName").style.color =
     fortune.color;
 
@@ -250,7 +235,6 @@ posterCharacter.alt = fortune.character;
   document.getElementById("posterTitle").style.color =
     fortune.color;
 
-  // 切换页面
   resultPage.classList.add("hidden");
   posterPage.classList.remove("hidden");
 
@@ -273,7 +257,6 @@ function backToResult() {
 
 /* ===== 7. 保存好运搭子海报 PNG ===== */
 
-
 async function savePoster() {
 
   if (!currentFortune) {
@@ -283,6 +266,7 @@ async function savePoster() {
 
   const poster = document.getElementById("posterArt");
   const characterImage = document.getElementById("posterCharacter");
+  const imageArea = document.querySelector(".poster-character-area");
 
   if (typeof html2canvas === "undefined") {
     alert("海报图片功能暂时无法加载，请检查网络后重试。");
@@ -295,7 +279,6 @@ async function savePoster() {
 
   try {
 
-    // 等待角色原图加载
     if (!characterImage.complete || characterImage.naturalWidth === 0) {
       await new Promise((resolve, reject) => {
         characterImage.onload = resolve;
@@ -309,11 +292,16 @@ async function savePoster() {
 
     await document.fonts.ready;
 
-    // 获取原图真实比例
+    // 记录海报和角色区域的实际位置
+    const posterRect = poster.getBoundingClientRect();
+    const areaRect = imageArea.getBoundingClientRect();
+
+    // 读取 PNG 原始宽高比例
     const naturalWidth = characterImage.naturalWidth;
     const naturalHeight = characterImage.naturalHeight;
     const ratio = naturalWidth / naturalHeight;
 
+    // 生成海报底图，暂时不绘制角色
     const canvas = await html2canvas(poster, {
       scale: 3,
       backgroundColor: null,
@@ -329,17 +317,13 @@ async function savePoster() {
         const clonedImage =
           clonedDoc.getElementById("posterCharacter");
 
-        const imageArea =
-          clonedDoc.querySelector(".poster-character-area");
+        const glow =
+          clonedDoc.querySelector(".poster-character-glow");
 
-        // 移除所有装饰阴影
-        clonedDoc.querySelectorAll(
-          ".poster-character-glow, .poster-decoration"
-        ).forEach(function(item) {
-          item.style.display = "none";
-        });
+        const decorations =
+          clonedDoc.querySelectorAll(".poster-decoration");
 
-        // 清除海报及角色上的阴影和滤镜
+        // 清除海报和内部元素的阴影、滤镜
         clonedPoster.style.boxShadow = "none";
 
         clonedPoster.querySelectorAll("*").forEach(function(item) {
@@ -348,34 +332,57 @@ async function savePoster() {
           item.style.textShadow = "none";
         });
 
-        // 根据原图比例重新计算角色尺寸
-        if (clonedImage && imageArea) {
+        // 隐藏角色光晕
+        if (glow) {
+          glow.style.display = "none";
+        }
 
-          const areaRect = imageArea.getBoundingClientRect();
+        // 隐藏海报装饰
+        decorations.forEach(function(item) {
+          item.style.display = "none";
+        });
 
-          const maxWidth = areaRect.width * 0.96;
-          const maxHeight = Math.min(areaRect.height, 255);
-
-          let finalWidth = maxWidth;
-          let finalHeight = finalWidth / ratio;
-
-          if (finalHeight > maxHeight) {
-            finalHeight = maxHeight;
-            finalWidth = finalHeight * ratio;
-          }
-
-          clonedImage.style.width = finalWidth + "px";
-          clonedImage.style.height = finalHeight + "px";
-          clonedImage.style.maxWidth = "none";
-          clonedImage.style.maxHeight = "none";
-          clonedImage.style.objectFit = "fill";
-          clonedImage.style.flex = "none";
-          clonedImage.style.display = "block";
-          clonedImage.style.filter = "none";
-          clonedImage.style.transform = "none";
+        // 隐藏角色，稍后用原始 PNG 绘制
+        if (clonedImage) {
+          clonedImage.style.display = "none";
         }
       }
     });
+
+    // 使用原生 Canvas 绘制角色
+    const ctx = canvas.getContext("2d");
+
+    const scaleX = canvas.width / posterRect.width;
+    const scaleY = canvas.height / posterRect.height;
+
+    const maxWidth = areaRect.width * 0.96;
+    const maxHeight = Math.min(areaRect.height * 0.92, 255);
+
+    let drawWidth = maxWidth;
+    let drawHeight = drawWidth / ratio;
+
+    if (drawHeight > maxHeight) {
+      drawHeight = maxHeight;
+      drawWidth = drawHeight * ratio;
+    }
+
+    // 角色在区域内水平、垂直居中
+    const drawX =
+      (areaRect.left - posterRect.left +
+      (areaRect.width - drawWidth) / 2) * scaleX;
+
+    const drawY =
+      (areaRect.top - posterRect.top +
+      (areaRect.height - drawHeight) / 2) * scaleY;
+
+    // 保持原始比例，不拉伸、不压缩
+    ctx.drawImage(
+      characterImage,
+      drawX,
+      drawY,
+      drawWidth * scaleX,
+      drawHeight * scaleY
+    );
 
     const imageUrl = canvas.toDataURL("image/png");
 
@@ -400,7 +407,6 @@ async function savePoster() {
   }
 
 }
-
 
 
 /* ===== 8. 按钮事件 ===== */
