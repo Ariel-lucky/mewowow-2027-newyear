@@ -101,12 +101,16 @@ button {
 
 /* =========================================
    首页 HOME
-   保留现有最终布局
+   手机屏幕高度自适应
 ========================================= */
 
 .home {
   min-height: 100vh;
-  padding: 24px 20px 36px;
+  min-height: 100dvh;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    20px
+    max(16px, env(safe-area-inset-bottom));
   text-align: center;
   position: relative;
   background: #FFF9F5;
@@ -114,24 +118,24 @@ button {
 }
 
 .hero {
-  height: 600px;
+  height: clamp(340px, calc(100dvh - 350px), 500px);
   position: relative;
   overflow: hidden;
-  margin: 20px 0 22px;
+  margin: 8px 0 12px;
   border-radius: 30px;
   border: 2px solid #FFFFFF;
   isolation: isolate;
   background:
     radial-gradient(circle at 20% 20%, #F5E3F4, transparent 45%),
     linear-gradient(145deg, #F4E9FA, #E8F3FC);
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 /* 首页 Logo 和标题 */
 
 .hero-title {
   position: absolute;
-  top: 15px;
+  top: 12px;
   left: 0;
   right: 0;
   z-index: 3;
@@ -144,27 +148,27 @@ button {
 
 .hero-logo {
   display: block;
-  width: 175px;
-  height: 65px;
+  width: 155px;
+  height: 58px;
   object-fit: contain;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .hero-main-title {
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 10px;
+  gap: 7px;
   white-space: nowrap;
-  margin: 12px 0 0;
+  margin: 5px 0 0;
   color: #8069B4;
-  font-size: 27px;
+  font-size: 24px;
   font-weight: 900;
 }
 
 .hero-main-title span {
   color: #E88DA8;
-  font-size: 42px;
+  font-size: 38px;
   letter-spacing: -2px;
 }
 
@@ -174,13 +178,15 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: 210px;
-  bottom: 35px;
+  top: 34%;
+  bottom: 3%;
   width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   z-index: 2;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .hero-character img {
@@ -190,8 +196,8 @@ button {
   max-height: none;
   object-fit: contain;
   object-position: center bottom;
-  filter: none;
-  box-shadow: none;
+  filter: none !important;
+  box-shadow: none !important;
 }
 
 /* 首页装饰保持隐藏 */
@@ -204,29 +210,30 @@ button {
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: #E6A16F;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 850;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
 }
 
 .home-heading {
-  margin: 14px 0;
+  margin: 8px 0;
   color: #8069B4;
-  font-size: 27px;
-  line-height: 1.35;
+  font-size: 25px;
+  line-height: 1.3;
   font-weight: 800;
 }
 
 .intro {
   margin: 0;
   color: #8D8293;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .home .main-button {
+  margin-top: 14px;
   background: linear-gradient(100deg, #C9E2B7, #D8C5ED);
   color: var(--ink);
   box-shadow: 0 5px 0 #5A4A70, 0 10px 20px rgba(70,55,90,.08);
@@ -805,6 +812,7 @@ button {
 }
 
 @media (max-width: 360px) {
+  .home,
   .result-page {
     padding-left: 16px;
     padding-right: 16px;
@@ -890,61 +898,22 @@ button {
 
 
 /* =========================================
-   首页小屏幕适配
+   首页较矮屏幕适配
+   避免主视觉挤压下方按钮
 ========================================= */
 
-@media (max-width: 390px) {
+@media (max-height: 760px) {
   .hero {
-    height: 530px;
-  }
-
-  .hero-character {
-    top: 210px;
-    bottom: 35px;
+    height: clamp(300px, calc(100dvh - 330px), 420px);
   }
 
   .hero-logo {
-    width: 155px;
-  }
-
-  .hero-main-title {
-    font-size: 24px;
-    gap: 7px;
-  }
-
-  .hero-main-title span {
-    font-size: 38px;
-  }
-
-  .home-heading {
-    font-size: 25px;
-  }
-}
-
-@media (max-width: 360px) {
-  .home,
-  .result-page {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .hero {
-    height: 510px;
-  }
-
-  .hero-character {
-    top: 205px;
-    bottom: 35px;
-  }
-
-  .hero-logo {
-    width: 145px;
-    height: 55px;
+    width: 140px;
+    height: 52px;
   }
 
   .hero-main-title {
     font-size: 22px;
-    gap: 6px;
   }
 
   .hero-main-title span {
@@ -952,28 +921,48 @@ button {
   }
 
   .home-heading {
-    font-size: 24px;
+    font-size: 23px;
+    margin: 6px 0;
   }
 
-  .fortune-card {
-    padding-left: 14px;
-    padding-right: 14px;
+  .intro {
+    font-size: 11px;
+    line-height: 1.5;
   }
 
-  .card-illustration {
-    height: 230px;
+  .home .main-button {
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 12px 18px;
+  }
+}
+
+
+/* =========================================
+   更窄屏幕适配
+========================================= */
+
+@media (max-width: 360px) {
+  .hero {
+    height: clamp(290px, calc(100dvh - 330px), 390px);
   }
 
-  .fortune-character-info #fortuneCharacterName {
-    font-size: 24px;
+  .hero-logo {
+    width: 135px;
+    height: 50px;
   }
 
-  .fortune-card h3 {
-    font-size: 24px;
+  .hero-main-title {
+    font-size: 20px;
+    gap: 5px;
   }
 
-  .fortune-text {
-    font-size: 12px;
+  .hero-main-title span {
+    font-size: 33px;
+  }
+
+  .home-heading {
+    font-size: 22px;
   }
 
   .poster-page {
