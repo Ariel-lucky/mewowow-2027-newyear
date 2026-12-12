@@ -1061,3 +1061,122 @@ button {
   object-position: center;
   flex: 0 1 auto;
 }
+
+/* =========================================
+   MEWOWOW 首页重新布局 · 七猫簇拥版
+========================================= */
+
+/* 主视觉不再受 49svh / 44svh 限制 */
+.home .hero {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  margin: 4px 0 12px;
+}
+
+/* 七猫组合区域 */
+.home .hero-character-group {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27%;
+  bottom: 2%;
+  width: 100%;
+  display: block;
+  z-index: 2;
+}
+
+/* 每只猫独立保持原始比例 */
+.home .hero-character-group .hero-cat {
+  position: absolute;
+  display: block;
+  height: 61%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: none;
+  box-shadow: none;
+}
+
+/* 上排：三只猫 */
+.home .hero-cat-wood {
+  left: -3%;
+  top: 0;
+  width: 43%;
+  z-index: 1;
+}
+
+.home .hero-cat-water {
+  left: 28%;
+  top: -3%;
+  width: 44%;
+  z-index: 1;
+}
+
+.home .hero-cat-love {
+  right: -3%;
+  top: 0;
+  width: 43%;
+  z-index: 1;
+}
+
+/* 下排：四只猫，形成紧密簇拥 */
+.home .hero-cat-fire {
+  left: -2%;
+  top: 40%;
+  width: 37%;
+  height: 60% !important;
+  z-index: 2;
+}
+
+.home .hero-cat-taiji {
+  left: 21%;
+  top: 32%;
+  width: 39%;
+  height: 68% !important;
+  z-index: 4;
+}
+
+.home .hero-cat-gold {
+  left: 46%;
+  top: 40%;
+  width: 37%;
+  height: 60% !important;
+  z-index: 3;
+}
+
+.home .hero-cat-earth {
+  right: -3%;
+  top: 40%;
+  width: 37%;
+  height: 60% !important;
+  z-index: 2;
+}
+
+/* 首页文案和按钮重新分配 */
+.home .eyebrow {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.home .home-heading {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.home .intro {
+  margin-bottom: 0;
+}
+
+.home .main-button {
+  flex: 0 0 auto;
+  margin-top: 15px;
+  margin-bottom: 2px;
+}
+
+/* 小屏幕也不再压缩主视觉 */
+@media (max-height: 760px) {
+  .home .hero {
+    max-height: none;
+  }
+}
