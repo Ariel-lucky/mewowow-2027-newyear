@@ -232,18 +232,13 @@ posterCharacter.alt = fortune.character;
   const posterArt = document.getElementById("posterArt");
 
   posterArt.style.background = `
-    radial-gradient(
-      circle at 80% 15%,
-      rgba(255,255,255,0.95),
-      transparent 35%
-    ),
-    linear-gradient(
-      145deg,
-      ${fortune.lightColor},
-      #FFFFFF 50%,
-      ${fortune.lightColor}
-    )
-  `;
+  linear-gradient(
+    145deg,
+    ${fortune.lightColor},
+    #FFFFFF 50%,
+    ${fortune.lightColor}
+  )
+`;
 
   // 角色主题色同步到文字
   document.getElementById("posterCharacterName").style.color =
@@ -278,6 +273,7 @@ function backToResult() {
 
 /* ===== 7. 保存好运搭子海报 PNG ===== */
 
+
 async function savePoster() {
 
   if (!currentFortune) {
@@ -286,6 +282,7 @@ async function savePoster() {
   }
 
   const poster = document.getElementById("posterArt");
+  const characterImage = document.getElementById("posterCharacter");
 
   if (typeof html2canvas === "undefined") {
     alert("海报图片功能暂时无法加载，请检查网络后重试。");
@@ -293,59 +290,95 @@ async function savePoster() {
   }
 
   const originalHTML = savePosterButton.innerHTML;
-
   savePosterButton.textContent = "好运正在生成...";
   savePosterButton.disabled = true;
 
   try {
 
-    // 等待官方角色图片加载
-    const characterImage = document.getElementById("posterCharacter");
-
+    // 等待角色原图加载
     if (!characterImage.complete || characterImage.naturalWidth === 0) {
-
       await new Promise((resolve, reject) => {
-
         characterImage.onload = resolve;
         characterImage.onerror = reject;
-
       });
-
     }
 
-    // 生成高清海报
+    if (characterImage.decode) {
+      await characterImage.decode();
+    }
+
+    await document.fonts.ready;
+
+    // 获取原图真实比例
+    const naturalWidth = characterImage.naturalWidth;
+    const naturalHeight = characterImage.naturalHeight;
+    const ratio = naturalWidth / naturalHeight;
+
     const canvas = await html2canvas(poster, {
-  scale: 3,
-  backgroundColor: null,
-  useCORS: true,
-  allowTaint: false,
-  logging: false,
+      scale: 3,
+      backgroundColor: null,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
 
-  onclone: function(clonedDoc) {
-    const clonedCharacter =
-      clonedDoc.getElementById("posterCharacter");
+      onclone: function(clonedDoc) {
 
-    if (clonedCharacter) {
-      clonedCharacter.style.width = "auto";
-      clonedCharacter.style.height = "auto";
-      clonedCharacter.style.maxWidth = "96%";
-      clonedCharacter.style.maxHeight = "255px";
-      clonedCharacter.style.objectFit = "contain";
-      clonedCharacter.style.filter = "none";
-    }
+        const clonedPoster =
+          clonedDoc.getElementById("posterArt");
 
-    const glow =
-      clonedDoc.querySelector(".poster-character-glow");
+        const clonedImage =
+          clonedDoc.getElementById("posterCharacter");
 
-    if (glow) {
-      glow.style.display = "none";
-    }
-  }
-});
+        const imageArea =
+          clonedDoc.querySelector(".poster-character-area");
 
-const imageUrl = canvas.toDataURL("image/png");
+        // 移除所有装饰阴影
+        clonedDoc.querySelectorAll(
+          ".poster-character-glow, .poster-decoration"
+        ).forEach(function(item) {
+          item.style.display = "none";
+        });
 
-    // 下载图片
+        // 清除海报及角色上的阴影和滤镜
+        clonedPoster.style.boxShadow = "none";
+
+        clonedPoster.querySelectorAll("*").forEach(function(item) {
+          item.style.boxShadow = "none";
+          item.style.filter = "none";
+          item.style.textShadow = "none";
+        });
+
+        // 根据原图比例重新计算角色尺寸
+        if (clonedImage && imageArea) {
+
+          const areaRect = imageArea.getBoundingClientRect();
+
+          const maxWidth = areaRect.width * 0.96;
+          const maxHeight = Math.min(areaRect.height, 255);
+
+          let finalWidth = maxWidth;
+          let finalHeight = finalWidth / ratio;
+
+          if (finalHeight > maxHeight) {
+            finalHeight = maxHeight;
+            finalWidth = finalHeight * ratio;
+          }
+
+          clonedImage.style.width = finalWidth + "px";
+          clonedImage.style.height = finalHeight + "px";
+          clonedImage.style.maxWidth = "none";
+          clonedImage.style.maxHeight = "none";
+          clonedImage.style.objectFit = "fill";
+          clonedImage.style.flex = "none";
+          clonedImage.style.display = "block";
+          clonedImage.style.filter = "none";
+          clonedImage.style.transform = "none";
+        }
+      }
+    });
+
+    const imageUrl = canvas.toDataURL("image/png");
+
     const link = document.createElement("a");
 
     link.download =
@@ -357,15 +390,17 @@ const imageUrl = canvas.toDataURL("image/png");
   } catch (error) {
 
     console.error("海报生成失败：", error);
-
     alert("海报生成失败，请稍后重试。");
+
+  } finally {
+
+    savePosterButton.innerHTML = originalHTML;
+    savePosterButton.disabled = false;
 
   }
 
-  savePosterButton.innerHTML = originalHTML;
-  savePosterButton.disabled = false;
-
 }
+
 
 
 /* ===== 8. 按钮事件 ===== */
