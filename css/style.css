@@ -954,3 +954,110 @@ button {
     opacity: 1;
   }
 }
+
+
+/* =========================================
+   最后一轮微调：首页、结果页、海报比例
+========================================= */
+
+/* 1. 首页抽取按钮稍微下移 */
+.home .main-button {
+  margin-top: 19px;
+}
+
+
+/* 2. 结果页压缩，让底部按钮尽量进入首屏 */
+.result-page {
+  padding-top: 12px;
+  padding-bottom: 18px;
+}
+
+.result-header {
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.result-header img {
+  width: 90px;
+}
+
+.result-header h2 {
+  font-size: 18px;
+}
+
+.fortune-card {
+  padding: 12px 14px 12px;
+}
+
+.card-top {
+  padding: 6px 14px;
+}
+
+.card-illustration {
+  height: 190px;
+  margin-top: 3px;
+}
+
+.fortune-character-info {
+  margin-bottom: 10px;
+}
+
+.fortune-character-info #fortuneCharacterName {
+  font-size: 23px;
+}
+
+.fortune-character-info #fortunePersonality {
+  margin-top: 4px;
+  padding: 4px 11px;
+}
+
+.fortune-content {
+  padding: 10px 4px 2px;
+}
+
+.fortune-label {
+  margin: 2px 0 6px;
+  padding: 6px 15px;
+}
+
+.fortune-card h3 {
+  margin: 4px 0 7px;
+  font-size: 21px;
+}
+
+.fortune-text {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.card-bottom {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.result-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+}
+
+.result-page .main-button {
+  min-height: 48px;
+  margin-top: 10px;
+}
+
+.result-page .text-button {
+  margin-top: 4px;
+  padding: 8px;
+}
+
+
+/* 3. 海报角色图片保持原始长宽比 */
+.poster-character {
+  width: auto;
+  height: auto;
+  max-width: 96%;
+  max-height: 255px;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 1 auto;
+}
