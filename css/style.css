@@ -101,55 +101,65 @@ button {
 
 /* =========================================
    首页 HOME
-   手机屏幕高度自适应
+   动态适配手机屏幕高度
 ========================================= */
 
 .home {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  min-height: 0;
   padding:
     max(12px, env(safe-area-inset-top))
     20px
-    max(16px, env(safe-area-inset-bottom));
+    max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   text-align: center;
   position: relative;
+  overflow: hidden;
   background: #FFF9F5;
   color: #81758E;
 }
 
+/* 主视觉区域：不再使用固定 600px */
+
 .hero {
-  height: clamp(340px, calc(100dvh - 350px), 500px);
   position: relative;
-  overflow: hidden;
-  margin: 8px 0 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 49svh;
+  margin: 4px 0 10px;
   border-radius: 30px;
   border: 2px solid #FFFFFF;
+  overflow: hidden;
   isolation: isolate;
   background:
     radial-gradient(circle at 20% 20%, #F5E3F4, transparent 45%),
     linear-gradient(145deg, #F4E9FA, #E8F3FC);
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 /* 首页 Logo 和标题 */
 
 .hero-title {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 0;
   right: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   pointer-events: none;
 }
 
 .hero-logo {
   display: block;
   width: 155px;
-  height: 58px;
+  height: 55px;
   object-fit: contain;
   margin-bottom: 2px;
 }
@@ -158,7 +168,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 7px;
+  gap: 8px;
   white-space: nowrap;
   margin: 5px 0 0;
   color: #8069B4;
@@ -178,15 +188,13 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: 34%;
+  top: 31%;
   bottom: 3%;
   width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   z-index: 2;
-  box-shadow: none !important;
-  filter: none !important;
 }
 
 .hero-character img {
@@ -196,11 +204,11 @@ button {
   max-height: none;
   object-fit: contain;
   object-position: center bottom;
-  filter: none !important;
-  box-shadow: none !important;
+  filter: none;
+  box-shadow: none;
 }
 
-/* 首页装饰保持隐藏 */
+/* 首页装饰隐藏 */
 
 .hero-decor,
 .hero-sticker,
@@ -210,7 +218,8 @@ button {
 }
 
 .eyebrow {
-  margin: 0 0 6px;
+  flex: 0 0 auto;
+  margin: 0 0 5px;
   color: #E6A16F;
   font-size: 9px;
   font-weight: 850;
@@ -218,25 +227,30 @@ button {
 }
 
 .home-heading {
-  margin: 8px 0;
+  flex: 0 0 auto;
+  margin: 5px 0 7px;
   color: #8069B4;
-  font-size: 25px;
-  line-height: 1.3;
+  font-size: 24px;
+  line-height: 1.28;
   font-weight: 800;
 }
 
 .intro {
+  flex: 0 0 auto;
   margin: 0;
   color: #8D8293;
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .home .main-button {
-  margin-top: 14px;
+  flex: 0 0 auto;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 12px 18px;
   background: linear-gradient(100deg, #C9E2B7, #D8C5ED);
   color: var(--ink);
-  box-shadow: 0 5px 0 #5A4A70, 0 10px 20px rgba(70,55,90,.08);
+  box-shadow: 0 4px 0 #5A4A70, 0 8px 16px rgba(70,55,90,.08);
 }
 
 .footnote {
@@ -301,8 +315,6 @@ button {
   text-align: center;
 }
 
-/* 卡片内框 */
-
 .fortune-card::before {
   content: "";
   position: absolute;
@@ -324,8 +336,6 @@ button {
   transform: rotate(12deg);
   pointer-events: none;
 }
-
-/* 顶部限定标签 */
 
 .card-top {
   position: relative;
@@ -812,7 +822,6 @@ button {
 }
 
 @media (max-width: 360px) {
-  .home,
   .result-page {
     padding-left: 16px;
     padding-right: 16px;
@@ -855,6 +864,56 @@ button {
   .poster-message {
     font-size: 10px;
   }
+
+  .poster-character {
+    width: 88%;
+  }
+}
+
+
+/* =========================================
+   首页高度较小时的额外压缩
+========================================= */
+
+@media (max-height: 760px) {
+  .home {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    max-height: 44svh;
+  }
+
+  .hero-logo {
+    width: 140px;
+    height: 48px;
+  }
+
+  .hero-main-title {
+    font-size: 22px;
+    margin-top: 2px;
+  }
+
+  .hero-main-title span {
+    font-size: 34px;
+  }
+
+  .home-heading {
+    font-size: 22px;
+    margin-top: 3px;
+    margin-bottom: 5px;
+  }
+
+  .intro {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .home .main-button {
+    min-height: 48px;
+    margin-top: 9px;
+  }
 }
 
 
@@ -893,96 +952,5 @@ button {
   to {
     transform: scale(1.15);
     opacity: 1;
-  }
-}
-
-
-/* =========================================
-   首页较矮屏幕适配
-   避免主视觉挤压下方按钮
-========================================= */
-
-@media (max-height: 760px) {
-  .hero {
-    height: clamp(300px, calc(100dvh - 330px), 420px);
-  }
-
-  .hero-logo {
-    width: 140px;
-    height: 52px;
-  }
-
-  .hero-main-title {
-    font-size: 22px;
-  }
-
-  .hero-main-title span {
-    font-size: 35px;
-  }
-
-  .home-heading {
-    font-size: 23px;
-    margin: 6px 0;
-  }
-
-  .intro {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  .home .main-button {
-    min-height: 52px;
-    margin-top: 10px;
-    padding: 12px 18px;
-  }
-}
-
-
-/* =========================================
-   更窄屏幕适配
-========================================= */
-
-@media (max-width: 360px) {
-  .hero {
-    height: clamp(290px, calc(100dvh - 330px), 390px);
-  }
-
-  .hero-logo {
-    width: 135px;
-    height: 50px;
-  }
-
-  .hero-main-title {
-    font-size: 20px;
-    gap: 5px;
-  }
-
-  .hero-main-title span {
-    font-size: 33px;
-  }
-
-  .home-heading {
-    font-size: 22px;
-  }
-
-  .poster-page {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .poster-art {
-    padding: 17px 16px 14px;
-  }
-
-  .poster-title {
-    font-size: 21px;
-  }
-
-  .poster-message {
-    font-size: 10px;
-  }
-
-  .poster-character {
-    width: 88%;
   }
 }
