@@ -12,112 +12,21 @@
   <main class="app">
 
     <!-- 首页 -->
-    <section class="home" id="home">
-
-      <div class="hero">
-        <div class="hero-decor decor-star">✦</div>
-        <div class="hero-decor decor-heart">♡</div>
-
-        <div class="hero-title">
-          <img
-            class="hero-logo"
-            src="assets/mewowow-logo.png"
-            alt="MEWOWOW 喵娲娲 Logo"
-          >
-
-          <h1 class="hero-main-title">
-            <span>2027</span> 新年好运搭子
-          </h1>
-        </div>
-
-        
-<div class="hero-character hero-character-group">
-  <img class="hero-cat hero-cat-wood" src="assets/miaoxiaomu.png" alt="喵小木">
-  <img class="hero-cat hero-cat-water" src="assets/miaoxiaoshui.png" alt="喵小水">
-  <img class="hero-cat hero-cat-love" src="assets/miaoxiaoai.png" alt="喵小爱">
-  <img class="hero-cat hero-cat-taiji" src="assets/miaotaiji.png" alt="喵娲娲">
-  <img class="hero-cat hero-cat-fire" src="assets/xiaoxiaohuo.png" alt="喵小火">
-  <img class="hero-cat hero-cat-gold" src="assets/miaoxiaojin.png" alt="喵小金">
-  <img class="hero-cat hero-cat-earth" src="assets/miaoxiaotu.png" alt="喵小土">
-</div>
-
+    <section class="home new-home" id="home">
+      <div class="home-art">
+        <img src="assets/home/home-bg.png" alt="喵娲娲 · 2027 新年好运签 · 七只好运搭子">
+        <button id="drawButton" class="draw-hotspot" aria-label="抽取好运"></button>
       </div>
-
-      <p class="eyebrow">NEW YEAR · NEW ENERGY</p>
-
-      <h2 class="home-heading">
-        新的一年<br>
-        好运搭子正在加载
-      </h2>
-
-      <p class="intro">
-        抽取你的专属好运搭子<br>
-        让它陪你开启新的一年
-      </p>
-
-      <button class="main-button" id="drawButton">
-        <span>抽取我的好运搭子</span>
-        <span class="button-icon">✦</span>
-      </button>
-
     </section>
-
 
     <!-- 好运搭子结果页 -->
     <section class="result-page hidden" id="resultPage">
 
-      <div class="result-header">
-        <img src="assets/mewowow-logo.png" alt="喵娲娲 Logo">
-        <h2>你的新年好运搭子是</h2>
-      </div>
-
-      <div class="fortune-card">
-
-        <div class="card-top">你的专属好运搭子</div>
-
-        <div class="card-illustration">
-          <img
-            id="fortuneCharacter"
-            src="assets/miaotaiji.png"
-            alt="喵太极"
-          >
-        </div>
-
-        <div class="fortune-character-info">
-          <div id="fortuneCharacterName">喵太极</div>
-          <div id="fortunePersonality">上古神兽 · 宇宙智慧</div>
-        </div>
-
-        <div class="fortune-content">
-          <p class="fortune-label" id="fortuneLabel"></p>
-          <h3 id="fortuneTitle"></h3>
-          <p class="fortune-text" id="fortuneText"></p>
-        </div>
-
-        <div class="card-bottom" id="cardBottom">
-          喵娲娲 · 2027 新年好运搭子
-        </div>
-
-      </div>
-
-      <p class="result-note">
-        新的一年，让好运搭子陪你收获更多幸运。
-      </p>
-
-      <button class="main-button" id="posterButton">
-        <span>生成我的好运搭子海报</span>
-        <span class="button-icon">✦</span>
-      </button>
-
-      <button class="main-button" id="againButton">
-        <span>再抽一个好运搭子</span>
-        <span class="button-icon">↻</span>
-      </button>
-
-      <button class="text-button" id="backButton">
-        返回首页
-      </button>
-
+      <div class="result-header"><img src="assets/mewowow-logo.png" alt="喵娲娲"><h2>你的好运搭子已上线！</h2></div>
+      <div class="reveal-stage"><div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">♥</span><span class="spark s3">✧</span><span class="spark s4">♥</span><img id="resultCard" alt="好运搭子"><strong id="characterName"></strong></div>
+      <div class="fortune-detail"><p id="fortuneLabel"></p><h3 id="fortuneTitle"></h3><p id="fortuneText"></p></div>
+      <button class="main-button" id="posterButton">领取好运收藏卡 <span>›</span></button>
+      <div class="secondary-actions"><button class="text-button" id="againButton">再抽一次 ↻</button><button class="text-button" id="backButton">返回首页</button></div>
     </section>
 
 
@@ -126,90 +35,18 @@
 
       <div class="poster-intro">
         <p class="poster-eyebrow">喵娲娲 · 2027 新年限定</p>
-        <h2>我的新年好运搭子</h2>
+        <h2>你的好运收藏卡</h2>
         <p>把好运收藏起来 ✦</p>
       </div>
 
-      <div class="poster-art" id="posterArt">
-
-        <!-- 顶部品牌 -->
-        <div class="poster-top">
-          <div class="poster-brand">
-            <img src="assets/mewowow-logo.png" alt="喵娲娲 Logo">
-          </div>
-
-          <div class="poster-stamp">
-            <span>2027</span>
-            <small>新年</small>
-          </div>
-        </div>
-
-        <!-- 好运祝福 -->
-        <div class="poster-main">
-
-          <div class="poster-label" id="posterLabel">
-            事业好运
-          </div>
-
-          <h1 class="poster-title" id="posterTitle">
-            努力终有回响
-          </h1>
-
-          <p class="poster-message" id="posterMessage">
-            今年你的实力即将上线，好机会也在计算范围内。
-          </p>
-
-        </div>
-
-        <!-- 角色主视觉 -->
-        <div class="poster-character-area">
-          <div class="poster-character-glow"></div>
-
-          <img
-            class="poster-character"
-            id="posterCharacter"
-            src="assets/miaotaiji.png"
-            alt="喵太极"
-          >
-        </div>
-
-        <!-- 角色名称 -->
-        <div class="poster-character-info">
-          <div class="poster-character-name" id="posterCharacterName">
-            喵太极
-          </div>
-
-          <div class="poster-personality" id="posterPersonality">
-            宇宙智慧 · 太极之道
-          </div>
-        </div>
-
-        <!-- 海报底部祝福 -->
-        <div class="poster-bottom">
-
-          <div class="poster-bottom-message">
-            <span>愿你新的一年</span>
-            <strong>好运常伴 · 万事顺遂</strong>
-          </div>
-
-          <div class="poster-collection" id="posterBottom">
-            我的 2027 新年好运搭子
-          </div>
-
-        </div>
-
-        <!-- 装饰 -->
-        <div class="poster-decoration poster-decoration-one">✦</div>
-        <div class="poster-decoration poster-decoration-two">✧</div>
-        <div class="poster-decoration poster-decoration-three">✦</div>
-
-      </div>
+      <img class="collection-image" id="posterArt" alt="我的好运收藏卡">
+      <p class="save-hint">手机端也可长按卡片保存图片</p>
 
       <!-- 海报操作 -->
       <div class="poster-actions">
 
         <button class="main-button" id="savePosterButton">
-          <span>保存我的好运海报</span>
+          <span>保存我的好运收藏卡</span>
           <span class="button-icon">↓</span>
         </button>
 
@@ -234,7 +71,7 @@
   </main>
 
   <!-- 海报转 PNG 工具 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 
   <script src="js/script.js"></script>
 

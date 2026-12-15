@@ -94,303 +94,50 @@ const fortunes = [
 ];
 
 
-/* ===== 2. 获取页面元素 ===== */
-
-const home = document.getElementById("home");
-const resultPage = document.getElementById("resultPage");
-const posterPage = document.getElementById("posterPage");
-const loading = document.getElementById("loading");
-
-const drawButton = document.getElementById("drawButton");
-const againButton = document.getElementById("againButton");
-const backButton = document.getElementById("backButton");
-
-const posterButton = document.getElementById("posterButton");
-const posterBackButton = document.getElementById("posterBackButton");
-const savePosterButton = document.getElementById("savePosterButton");
-
-
-/* ===== 3. 当前抽中的好运搭子 ===== */
-
+/* 收藏卡与角色一一对应；卡面祝福为已确认的固定设计。 */
+const cardFiles = {"喵太极":"taiji", "喵小金":"jin", "喵小木":"mu", "喵小水":"shui", "喵小火":"huo", "喵小土":"tu", "喵小爱":"ai"};
+const $ = id => document.getElementById(id);
 let currentFortune = null;
-
-
-/* ===== 4. 抽取新年好运搭子 ===== */
-
+function show(id) {
+  for (const page of ["home","resultPage","posterPage","loading"]) $(page).classList.toggle("hidden", page !== id);
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function cardPath(f) { return `assets/cards/${cardFiles[f.character]}.png`; }
 function drawFortune() {
-
-  home.classList.add("hidden");
-  resultPage.classList.add("hidden");
-  posterPage.classList.add("hidden");
-  loading.classList.remove("hidden");
-
+  show("loading");
   setTimeout(() => {
-
-    const randomIndex = Math.floor(Math.random() * fortunes.length);
-    const fortune = fortunes[randomIndex];
-
-    currentFortune = fortune;
-
-    document.getElementById("fortuneLabel").textContent =
-      fortune.label;
-
-    document.getElementById("fortuneTitle").textContent =
-      fortune.title;
-
-    document.getElementById("fortuneText").textContent =
-      fortune.text;
-
-    const fortuneCharacter =
-      document.getElementById("fortuneCharacter");
-
-    fortuneCharacter.src = fortune.image;
-    fortuneCharacter.alt = fortune.character;
-
-    document.getElementById("fortuneCharacterName").textContent =
-      fortune.character;
-
-    document.getElementById("fortunePersonality").textContent =
-      fortune.personality;
-
-    document.getElementById("cardBottom").textContent =
-      `喵娲娲 · 2027 新年好运搭子 · ${fortune.character}`;
-
-    const fortuneCard = document.querySelector(".fortune-card");
-
-    fortuneCard.style.background =
-      `linear-gradient(155deg, ${fortune.lightColor}, #FFFFFF 55%, ${fortune.lightColor})`;
-
-    document.getElementById("fortuneTitle").style.color =
-      fortune.color;
-
-    document.getElementById("fortuneCharacterName").style.color =
-      fortune.color;
-
-    document.getElementById("fortuneLabel").style.color =
-      fortune.color;
-
-    loading.classList.add("hidden");
-    resultPage.classList.remove("hidden");
-
-    window.scrollTo(0, 0);
-
-  }, 500);
-
+    currentFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+    const f = currentFortune;
+    const themes = {ai:['#b79be9','#f5b5dc','#8c245f','♥'],jin:['#7889b8','#d9e5fa','#263b69','✦'],mu:['#8fbd72','#e5f6c3','#365c28','✿'],shui:['#79b8ed','#d7f5ff','#225e91','◈'],huo:['#f3a269','#ffe1b0','#9c3d20','ϟ'],tu:['#80ad9b','#f1d2a6','#68432d','◆'],taiji:['#a48ae3','#f2c6f5','#65358d','☯']};
+    const [top,bottom,ink,symbol] = themes[cardFiles[f.character]];
+    for(const id of ['resultPage','posterPage']) {const el=$(id); el.style.setProperty('--theme-top',top);el.style.setProperty('--theme-bottom',bottom);el.style.setProperty('--theme-ink',ink);el.style.setProperty('--theme-accent',f.color);}
+    document.querySelectorAll('.s2,.s4').forEach(el=>el.textContent=symbol);
+    $("resultCard").src = f.image;
+    $("characterName").textContent = f.character;
+    $("resultCard").alt = f.character;
+    $("fortuneLabel").textContent = f.label;
+    $("fortuneTitle").textContent = f.title;
+    $("fortuneText").textContent = f.shortText;
+    
+    show("resultPage");
+  },500);
 }
-
-
-/* ===== 5. 生成专属好运搭子海报 ===== */
-
 function createPoster() {
-
-  if (!currentFortune) {
-    alert("请先抽取你的新年好运搭子哦！");
-    return;
-  }
-
-  const fortune = currentFortune;
-
-  document.getElementById("posterLabel").textContent =
-    fortune.label;
-
-  document.getElementById("posterTitle").textContent =
-    fortune.title;
-
-  document.getElementById("posterMessage").textContent =
-    fortune.shortText;
-
-  const posterCharacter =
-    document.getElementById("posterCharacter");
-
-  posterCharacter.crossOrigin = "anonymous";
-  posterCharacter.src = fortune.image;
-  posterCharacter.alt = fortune.character;
-
-  document.getElementById("posterCharacterName").textContent =
-    fortune.character;
-
-  document.getElementById("posterPersonality").textContent = "";
-  document.getElementById("posterPersonality").style.display = "none";
-
-  document.getElementById("posterBottom").textContent = "";
-  document.getElementById("posterBottom").style.display = "none";
-
-  const posterArt = document.getElementById("posterArt");
-
-  posterArt.style.background = `
-    linear-gradient(
-      145deg,
-      ${fortune.lightColor},
-      #FFFFFF 50%,
-      ${fortune.lightColor}
-    )
-  `;
-
-  document.getElementById("posterCharacterName").style.color =
-    fortune.color;
-
-  document.getElementById("posterLabel").style.color =
-    fortune.color;
-
-  document.getElementById("posterTitle").style.color =
-    fortune.color;
-
-  resultPage.classList.add("hidden");
-  posterPage.classList.remove("hidden");
-
-  window.scrollTo(0, 0);
-
+  if (!currentFortune) return;
+  $("posterArt").src = cardPath(currentFortune);
+  $("posterArt").alt = currentFortune.character + " 好运收藏卡";
+  show("posterPage");
 }
-
-
-/* ===== 6. 返回好运搭子结果 ===== */
-
-function backToResult() {
-
-  posterPage.classList.add("hidden");
-  resultPage.classList.remove("hidden");
-
-  window.scrollTo(0, 0);
-
+function savePoster() {
+  if (!currentFortune) return;
+  const link = document.createElement("a");
+  link.href = cardPath(currentFortune);
+  link.download = `MEWOWOW-2027-${currentFortune.character}.png`;
+  document.body.appendChild(link); link.click(); link.remove();
 }
-
-
-/* ===== 7. 保存好运搭子海报 PNG ===== */
-
-async function savePoster() {
-
-  if (!currentFortune) {
-    alert("请先抽取你的新年好运搭子哦！");
-    return;
-  }
-
-  const poster = document.getElementById("posterArt");
-  const characterImage = document.getElementById("posterCharacter");
-
-  if (typeof html2canvas === "undefined") {
-    alert("海报图片功能暂时无法加载，请检查网络后重试。");
-    return;
-  }
-
-  const originalHTML = savePosterButton.innerHTML;
-  savePosterButton.textContent = "好运正在生成...";
-  savePosterButton.disabled = true;
-
-  try {
-
-    // 确保角色图片已经完整加载
-    if (!characterImage.complete || characterImage.naturalWidth === 0) {
-      await new Promise((resolve, reject) => {
-        characterImage.onload = resolve;
-        characterImage.onerror = () => reject(
-          new Error("角色图片加载失败，请检查 assets 文件夹中的图片。")
-        );
-      });
-    }
-
-    if (characterImage.decode) {
-      await characterImage.decode();
-    }
-
-    await document.fonts.ready;
-
-    // 等待页面完成布局和绘制
-    await new Promise(resolve => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(resolve);
-      });
-    });
-
-    // 直接截取完整海报，不隐藏小猫，也不手动重画
-    const canvas = await html2canvas(poster, {
-      scale: 3,
-      backgroundColor: null,
-      useCORS: true,
-      allowTaint: false,
-      logging: false,
-      imageTimeout: 15000,
-
-      onclone: function(clonedDoc) {
-
-        const clonedPoster =
-          clonedDoc.getElementById("posterArt");
-
-        if (!clonedPoster) return;
-
-        // 导出时去掉外部阴影，避免出现灰色大阴影
-        clonedPoster.style.boxShadow = "none";
-
-        // 清除海报内部元素的阴影和滤镜
-        clonedPoster.querySelectorAll("*").forEach(function(item) {
-          item.style.boxShadow = "none";
-          item.style.filter = "none";
-          item.style.textShadow = "none";
-        });
-
-        // 明确保留角色图片及其原有布局
-        const clonedImage =
-          clonedDoc.getElementById("posterCharacter");
-
-        if (clonedImage) {
-          clonedImage.style.display = "block";
-          clonedImage.style.visibility = "visible";
-          clonedImage.style.opacity = "1";
-          clonedImage.style.objectFit = "contain";
-        }
-      }
-    });
-
-    // 导出 PNG
-    const imageUrl = canvas.toDataURL("image/png");
-
-    const link = document.createElement("a");
-
-    link.download =
-      `MEWOWOW-2027新年好运搭子-${currentFortune.character}.png`;
-
-    link.href = imageUrl;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-  } catch (error) {
-
-    console.error("海报生成失败：", error);
-    alert("海报生成失败，请稍后重试。若仍失败，请把浏览器控制台的报错发给我。");
-
-  } finally {
-
-    savePosterButton.innerHTML = originalHTML;
-    savePosterButton.disabled = false;
-
-  }
-
-}
-
-
-/* ===== 8. 按钮事件 ===== */
-
-// 首页抽取好运搭子
-drawButton.addEventListener("click", drawFortune);
-
-// 再抽一个好运搭子
-againButton.addEventListener("click", drawFortune);
-
-// 返回首页
-backButton.addEventListener("click", () => {
-
-  resultPage.classList.add("hidden");
-  home.classList.remove("hidden");
-
-  window.scrollTo(0, 0);
-
-});
-
-// 生成海报
-posterButton.addEventListener("click", createPoster);
-
-// 返回结果页
-posterBackButton.addEventListener("click", backToResult);
-
-// 保存海报
-savePosterButton.addEventListener("click", savePoster);
+$("drawButton").addEventListener("click",drawFortune);
+$("againButton").addEventListener("click",drawFortune);
+$("backButton").addEventListener("click",()=>show("home"));
+$("posterButton").addEventListener("click",createPoster);
+$("posterBackButton").addEventListener("click",()=>show("resultPage"));
+$("savePosterButton").addEventListener("click",savePoster);
